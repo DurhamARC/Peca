@@ -1,0 +1,33 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}{% if is_edit %}Edit{% else %}Add{% endif %} Personality{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">{% if is_edit %}Edit{% else %}Add{% endif %} Personality</h2>
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {% for error in form.name.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.prompt.label_tag }}
+        {{ form.prompt }}
+        {% for error in form.prompt.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="form-check mb-3">
+        {{ form.is_active }}
+        <label for="{{ form.is_active.id_for_label }}" class="form-check-label">
+            {{ form.is_active.label }}
+        </label>
+        {% for error in form.is_active.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+<a href="{% url 'personality_list' %}" class="link-secondary">Back to list</a>
+{% endblock %}

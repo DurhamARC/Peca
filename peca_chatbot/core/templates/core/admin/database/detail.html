@@ -1,0 +1,29 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Chat Details{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">Chat Details: {{ chat.chat_id }}</h2>
+<p>Created: {{ chat.created_at }} - Personality: {{ chat.personality.name }}</p>
+<p>Summary: {{ chat.summary }}</p>
+<h3 class="mt-4">Messages</h3>
+<ul class="list-group mb-3">
+    {% for msg in messages %}
+    <li class="list-group-item"><span class="timestamp">{{ msg.timestamp }}</span> - <strong>{{ msg.sender }}:</strong> {{ msg.content }}</li>
+    {% empty %}
+    <li class="list-group-item">No messages</li>
+    {% endfor %}
+</ul>
+<h3>Agent Steps</h3>
+<ul class="list-group mb-3">
+    {% for step in steps %}
+    <li class="list-group-item">
+        <span class="timestamp">{{ step.timestamp }}</span> - {{ step.agent.name }}<br>
+        Input: {{ step.input_text }}<br>
+        Prompt: {{ step.prompt_used }}<br>
+        Output: {{ step.output_text }}
+    </li>
+    {% empty %}
+    <li class="list-group-item">No agent steps</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'chat_database' %}" class="link-secondary">Back to Chats</a>
+{% endblock %}

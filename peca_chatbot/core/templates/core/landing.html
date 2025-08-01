@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="mb-3">Welcome</h1>
+    <p class="mb-4">Start chatting with our bot below.</p>
+    <a href="{% url 'start_chat' %}" class="btn btn-primary btn-lg">Start Chatting</a>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block navbar_items %}
+{% if request.user.is_authenticated and request.user.is_admin %}
+    <ul class="navbar-nav flex-row ms-auto">
+        <li class="nav-item me-3"><a class="nav-link" href="{% url 'agent_list' %}">Agents</a></li>
+        <li class="nav-item me-3"><a class="nav-link" href="{% url 'personality_list' %}">Personalities</a></li>
+        <li class="nav-item me-3"><a class="nav-link" href="{% url 'chat_database' %}">Database</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'debug_chat' %}">Debug Chat</a></li>
+    </ul>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% block admin_content %}{% endblock %}
+{% endblock %}

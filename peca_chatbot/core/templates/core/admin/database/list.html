@@ -1,0 +1,47 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Chat Database{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">Chat Database</h2>
+<form method="get" class="row g-3 mb-3">
+    <div class="col-auto">
+        <label class="form-label">Personality
+            <select name="personality" class="form-select">
+                <option value="">All</option>
+                {% for p in personalities %}
+                <option value="{{ p.id }}" {% if p.id|stringformat:'s' == selected_personality %}selected{% endif %}>{{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Start date
+            <input type="date" name="start_date" value="{{ start_date }}" class="form-control">
+        </label>
+    </div>
+    <div class="col-auto">
+        <label class="form-label">End date
+            <input type="date" name="end_date" value="{{ end_date }}" class="form-control">
+        </label>
+    </div>
+    <div class="col-auto align-self-end">
+        <button type="submit" style="margin-bottom:8px;" class="btn btn-primary">Filter</button>
+    </div>
+</form>
+<form method="get" action="{% url 'chat_export_csv' %}" class="mb-3">
+    <input type="hidden" name="personality" value="{{ selected_personality|default_if_none:'' }}">
+    <input type="hidden" name="start_date" value="{{ start_date|default_if_none:'' }}">
+    <input type="hidden" name="end_date" value="{{ end_date|default_if_none:'' }}">
+    <button type="submit" class="btn btn-secondary">Export CSV</button>
+</form>
+<ul class="list-group mb-3">
+    {% for chat in chats %}
+    <li class="list-group-item">
+        ID: {{ chat.chat_id }} - {{ chat.created_at }} - {{ chat.personality.name }} - {{ chat.summary }}
+        <a href="{% url 'chat_detail' chat.chat_id %}" class="ms-2">View</a>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No chats found.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'admin_home' %}" class="link-secondary">Back to Admin</a>
+{% endblock %}

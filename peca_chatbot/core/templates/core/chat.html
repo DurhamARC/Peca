@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block title %}Chat{% endblock %}
+{% block content %}
+<div class="d-flex flex-column" style="height:85vh;">
+    <div id="chat-box" class="mb-3 flex-grow-1">
+        {% for msg in messages %}
+            <div class="chat-message {{ msg.sender }}">
+                {{ msg.content }}
+                <em class="timestamp small">({{ msg.timestamp }})</em>
+            </div>
+        {% endfor %}
+    </div>
+    <form method="post" class="mt-auto">
+        {% csrf_token %}
+        <textarea name="message" rows="5" class="form-control mb-2" required></textarea>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+{% endblock %}

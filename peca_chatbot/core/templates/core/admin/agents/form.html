@@ -1,0 +1,39 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}{% if is_edit %}Edit{% else %}Add{% endif %} Agent{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">{% if is_edit %}Edit{% else %}Add{% endif %} Agent</h2>
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {% for error in form.name.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+        {% for error in form.description.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.prompt.label_tag }}
+        {{ form.prompt }}
+        {% for error in form.prompt.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.llm_api.label_tag }}
+        {{ form.llm_api }}
+        {% for error in form.llm_api.errors %}
+        <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+<a href="{% url 'agent_list' %}" class="link-secondary">Back to list</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">Confirm Delete</h2>
+<p>Are you sure you want to delete "{{ agent.name }}"?</p>
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>
+<a href="{% url 'agent_list' %}" class="link-secondary">Cancel</a>
+{% endblock %}

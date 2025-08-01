@@ -1,0 +1,53 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Debug Chat{% endblock %}
+{% block admin_content %}
+{% if chat %}
+<h2 class="mb-1">Debug Chat</h2>
+<p class="text-muted mb-3">Chat ID: {{ chat.chat_id }} | Personality: {{ chat.personality.name }}</p>
+<div class="d-flex flex-column" style="height:85vh;">
+    <ul id="chat-box" class="list-unstyled mb-3 flex-grow-1">
+        {% for event in events %}
+            {% if event.model_name == 'Message' %}
+                <li class="chat-message {{ event.sender }}"><strong>{{ event.sender }}:</strong> {{ event.content }} <em class="timestamp">({{ event.timestamp }})</em></li>
+            {% else %}
+                <li><em>{{ event.agent.name }} output:</em> {{ event.output_text }}</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+    <form method="post" class="mt-auto">
+        {% csrf_token %}
+        <textarea name="message" rows="5" class="form-control mb-2" required></textarea>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+<a href="{% url 'debug_chat' %}" class="link-secondary">Start New Chat</a>
+{% else %}
+<h2 class="mb-3">Start Debug Chat</h2>
+<p class="mb-2">Use this page to inspect each agent step in detail.</p>
+<form method="post" class="row g-2 mb-4 align-items-end">
+    {% csrf_token %}
+    {% if request.user.is_authenticated and request.user.is_admin %}
+    <div class="col-auto">
+        <label for="personality" class="form-label">Personality:</label>
+        <select name="personality" id="personality" class="form-select">
+            {% for p in personalities %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% endif %}
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Start Chat</button>
+    </div>
+</form>
+<h3>Active Agent Chain</h3>
+<ol class="mb-3">
+    {% for agent in agents %}
+        <li>{{ agent.name }} ({{ agent.llm_api }})</li>
+    {% empty %}
+        <li>No active agents.</li>
+    {% endfor %}
+</ol>
+<a href="{% url 'admin_home' %}" class="link-secondary">Back to Admin</a>
+{% endif %}
+{% endblock %}

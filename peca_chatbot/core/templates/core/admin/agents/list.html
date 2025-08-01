@@ -1,0 +1,50 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Agents{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">Agent Management</h2>
+<a href="{% url 'agent_add' %}" class="btn btn-success mb-2">Add New Agent</a>
+<ul id="agentsList" class="list-group mb-3">
+        {% for agent in agents %}
+        <li data-id="{{ agent.id }}" draggable="true" class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+                {{ agent.name }} ({{ agent.llm_api }}) -
+                {% if agent.is_active %}Active{% else %}Inactive{% endif %}
+            </span>
+            <div class="d-flex align-items-center">
+                <form method="post" action="{% url 'agent_toggle' agent.id %}" class="me-2 d-inline">
+                    {% csrf_token %}
+                    <label class="switch">
+                        <input type="checkbox" {% if agent.is_active %}checked{% endif %} onchange="this.form.submit()">
+                        <span class="slider round"></span>
+                    </label>
+                </form>
+                <a href="{% url 'agent_edit' agent.id %}" class="btn btn-sm btn-secondary ms-2">&hellip;</a>
+                <a href="{% url 'agent_delete' agent.id %}" class="btn btn-sm btn-danger ms-2">&times;</a>
+            </div>
+        </li>
+        {% endfor %}
+</ul>
+<form id="orderForm" method="post" action="{% url 'agent_order_update' %}">
+    {% csrf_token %}
+    <input type="hidden" name="order" id="orderInput">
+    <button type="submit" class="btn btn-primary">Save Order</button>
+</form>
+<script>
+const list = document.getElementById('agentsList');
+let dragEl;
+list.addEventListener('dragstart', e => { dragEl = e.target; });
+list.addEventListener('dragover', e => {
+    e.preventDefault();
+    const target = e.target.closest('li');
+    if (target && target !== dragEl) {
+        const rect = target.getBoundingClientRect();
+        const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+        list.insertBefore(dragEl, next ? target.nextSibling : target);
+    }
+});
+document.getElementById('orderForm').addEventListener('submit', () => {
+    const ids = Array.from(list.children).map(li => li.dataset.id);
+    document.getElementById('orderInput').value = ids.join(',');
+});
+</script>
+{% endblock %}

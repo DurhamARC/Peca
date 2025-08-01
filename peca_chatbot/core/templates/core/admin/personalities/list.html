@@ -1,0 +1,26 @@
+{% extends 'core/admin_base.html' %}
+{% block title %}Personalities{% endblock %}
+{% block admin_content %}
+<h2 class="mb-3">Personality Management</h2>
+<a href="{% url 'personality_add' %}" class="btn btn-success mb-2">Add New Personality</a>
+<ul class="list-group mb-3">
+    {% for personality in personalities %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+            {{ personality.name }} - {% if personality.is_active %}Active{% else %}Inactive{% endif %}
+        </span>
+        <div class="d-flex align-items-center">
+            <form method="post" action="{% url 'personality_toggle' personality.id %}" class="me-2 d-inline">
+                {% csrf_token %}
+                <label class="switch">
+                    <input type="checkbox" {% if personality.is_active %}checked{% endif %} onchange="this.form.submit()">
+                    <span class="slider round"></span>
+                </label>
+            </form>
+            <a href="{% url 'personality_edit' personality.id %}" class="btn btn-sm btn-secondary ms-2">&hellip;</a>
+            <a href="{% url 'personality_delete' personality.id %}" class="btn btn-sm btn-danger ms-2">&times;</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
